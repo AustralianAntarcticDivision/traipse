@@ -30,7 +30,9 @@ A track model, see \code{\link[=TRACK]{TRACK()}}.
 }
 \details{
 For a data frame, give the names of the coordinate, date-time and id
-columns; every other column is kept as fix data. For a 'trip' object the
+columns; every other column is kept as fix data. A data frame without
+the coordinate columns but with a geometry column is read with 'wk', see
+\link{track_wk}. For a 'trip' object the
 columns are read from the object, without loading 'sp'.
 }
 \examples{

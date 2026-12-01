@@ -130,7 +130,9 @@ print.TRACK <- function(x, ...) {
 #' `as_track()` makes a [TRACK()] from a data frame or a 'trip' object.
 #'
 #' For a data frame, give the names of the coordinate, date-time and id
-#' columns; every other column is kept as fix data. For a 'trip' object the
+#' columns; every other column is kept as fix data. A data frame without
+#' the coordinate columns but with a geometry column is read with 'wk', see
+#' [track_wk]. For a 'trip' object the
 #' columns are read from the object, without loading 'sp'.
 #'
 #' @param x a data frame, or a 'trip' object
@@ -149,6 +151,10 @@ as_track.TRACK <- function(x, ...) x
 #' @rdname as_track
 #' @export
 as_track.data.frame <- function(x, ..., xcol = "x", ycol = "y", date = "date", id = "id") {
+  if (!all(c(xcol, ycol) %in% names(x)) && requireNamespace("wk", quietly = TRUE)) {
+    geom <- find_geometry(x)
+    if (!is.na(geom)) return(geom_df_track(x, date = date, id = id, geometry = geom, ...))
+  }
   x <- as.data.frame(x)
   cols <- c(xcol, ycol, date, id)
   miss <- setdiff(cols, names(x))

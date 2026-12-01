@@ -33,6 +33,7 @@ Suggests:
     dplyr,
     tibble,
     tidyr,
-    spelling
+    spelling,
+    wk
 Language: en-US
 Config/roxygen2/version: 8.1.0

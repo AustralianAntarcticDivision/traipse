@@ -6,6 +6,11 @@
   or "repair", which records what it changed). `track_fixes()`,
   `track_tracks()`, `track_segments()` and `track_metrics()` return the tables.
 
+* `as_track()` reads point geometry through 'wk' (in Suggests): 'sf' and
+  'sfc', 'wk', 'geos', 's2' and 'geoarrow' points, data frames with a geometry
+  column, and 'trackable' objects, without loading 'sf'. New `track_lines()`
+  gives one linestring per track with date-time in M.
+
 * New `track_cells()` and `track_time_spent()`: exact overlay of planar track
   segments on a regular grid, and time spent per cell. Matches
   `trip::rasterize()` (trip 1.10.0) without 'sp', 'raster' or 'spatstat'.
